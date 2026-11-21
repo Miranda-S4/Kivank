@@ -1,7 +1,7 @@
 package com.example.kivank.presentation.register
+
 import com.example.kivank.R
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -9,22 +9,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.example.kivank.presentation.components.RegisterTextField
 import com.example.kivank.presentation.components.ShowLoadingAlertDialog
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
+import com.example.kivank.presentation.components.RegisterButton
 
 @Composable
 fun RegisterView(
     viewModel: RegisterViewModel = viewModel(),
     navController: NavController
 ) {
-
     var fullName by remember { mutableStateOf("") }
     var identificationNumber by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -44,8 +44,7 @@ fun RegisterView(
 
     if (showMessageAlert) {
         ShowMessageAlertDialog(
-            onConfirmation = {
-                showMessageAlert = false},
+            onConfirmation = { showMessageAlert = false },
             dialogTitle = titleDialog,
             dialogText = messageDialog
         )
@@ -67,78 +66,51 @@ fun RegisterView(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        OutlinedTextField(
+        RegisterTextField(
             value = fullName,
             onValueChange = { fullName = it },
-            label = { Text(stringResource(id = R.string.label_full_name)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            labelRes = R.string.label_full_name
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
+        RegisterTextField(
             value = identificationNumber,
             onValueChange = { identificationNumber = it },
-            label = { Text(stringResource(id = R.string.label_document_number)) },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true
+            labelRes = R.string.label_document_number,
+            keyboardType = KeyboardType.Number
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
+        RegisterTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text(stringResource(id = R.string.label_email)) },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true
+            labelRes = R.string.label_email,
+            keyboardType = KeyboardType.Email
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
+        RegisterTextField(
             value = phoneNumber,
             onValueChange = { phoneNumber = it },
-            label = { Text(stringResource(id = R.string.label_phone_number)) },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true
+            labelRes = R.string.label_phone_number,
+            keyboardType = KeyboardType.Number
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
+        RegisterTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text(stringResource(id = R.string.label_password)) },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            singleLine = true
+            labelRes = R.string.label_password,
+            isPassword = true
         )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
+        RegisterTextField(
             value = confirmPassword,
             onValueChange = { confirmPassword = it },
-            label = { Text(stringResource(id = R.string.label_confirm_password)) },
-            modifier = Modifier.fillMaxWidth(),
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            singleLine = true
+            labelRes = R.string.label_confirm_password,
+            isPassword = true
         )
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        Button(
+        RegisterButton(
+            textRes = R.string.btn_register,
+            enabled = !showLoadingAlert,
             onClick = {
                 showLoadingAlert = true
-                viewModel.register(fullName, identificationNumber,email,phoneNumber,password, confirmPassword) { success, message ->
-                    titleDialog = if (success) {
+                viewModel.register(fullName, identificationNumber, email, phoneNumber, password, confirmPassword
+                ) { success, message -> titleDialog = if (success) {
                         R.string.dialog_success_title
                     } else {
                         R.string.dialog_error_title
@@ -146,25 +118,19 @@ fun RegisterView(
                     messageDialog = message
                     showLoadingAlert = false
                     showMessageAlert = true
-
                 }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp),
-            shape = MaterialTheme.shapes.medium
-        ) {
-            Text(text = stringResource(id = R.string.btn_register), fontSize = 16.sp)
-        }
+            }
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = stringResource(id = R.string.text_already_have_account))
             TextButton(onClick = { navController.popBackStack() }) {
-                Text(text = stringResource(id = R.string.text_login_here), fontWeight = FontWeight.Bold)
+                Text(
+                    text = stringResource(id = R.string.text_login_here),
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
     }
@@ -174,7 +140,5 @@ fun RegisterView(
 @Composable
 fun RegisterViewPreview() {
     val navController = rememberNavController()
-    RegisterView(
-        navController = navController
-    )
+    RegisterView(navController = navController)
 }
