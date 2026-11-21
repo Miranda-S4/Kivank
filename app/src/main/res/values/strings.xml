@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">Kivank</string>
+    <string name="register_title">Registrate</string>
+    <string name="label_full_name">Tu nombre completo</string>
+    <string name="label_document_number">Escribe tu cédula</string>
+    <string name="label_email">Escribe tu correo electrónico</string>
+    <string name="label_password">Crea tu contraseña</string>
+    <string name="label_confirm_password">Digite la misma contraseña de nuevo </string>
+    <string name="label_phone_number">escribe tu número de telefono</string>
+    <string name="error_register_failed">Error, asegurate de haber llenado todos los espacios</string>
+    <string name="error_passwords_match">Las contraseñas no coinciden</string>
+    <string name="dialog_success_title">Operación exitosa</string>
+    <string name="dialog_error_title">Error</string>
+    <string name="btn_register">Registrate</string>
+    <string name="text_already_have_account">Ya tienes una cuenta creada</string>
+    <string name="text_login_here">Inicia sesión</string>
+    <string name="text_loading">Cargando, espera un momento</string>
+    <string name="btn_accept">Aceptar</string>
+
+
+
+
+
+
+
+
+
+
 </resources>
