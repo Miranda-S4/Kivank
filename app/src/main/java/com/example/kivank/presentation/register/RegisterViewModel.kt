@@ -1,10 +1,13 @@
 package com.example.kivank.presentation.register
 
+import androidx.lifecycle.ViewModel
 import com.example.kivank.domain.model.User
 import com.example.kivank.R
+import com.example.kivank.domain.repository.FakeAuthRepositoryImpl
+import com.example.kivank.domain.usecase.RegisterUseCase
 
 class RegisterViewModel(
-    private val registerUseCase: RegisterUseCase = RegisterUseCase(FirebaseAuthRepositoryImpl())
+    private val registerUseCase: RegisterUseCase = RegisterUseCase(FakeAuthRepositoryImpl())
 ) : ViewModel() {
 
     fun register(

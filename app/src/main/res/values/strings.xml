@@ -16,14 +16,14 @@
     <string name="text_login_here">Inicia sesión</string>
     <string name="text_loading">Cargando, espera un momento</string>
     <string name="btn_accept">Aceptar</string>
-
-
-
-
-
-
-
-
+    <string name="error_login_failed">Error al iniciar sesión</string>
+    <string name="login_title">Iniciar sesión</string>
+    <string name="btn_login">Entrar</string>
+    <string name="btn_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="text_no_account">¿Todavia no tienes cuenta en Kivank?</string>
+    <string name="text_register">Regístrate acá</string>
+    <string name="register_success_message">Cuenta creada exitosamente\n</string>
+    <string name="home_welcome">Bienvenido/a</string>
 
 
 </resources>
