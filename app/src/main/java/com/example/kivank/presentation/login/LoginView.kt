@@ -10,8 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,13 +19,15 @@ import androidx.navigation.compose.rememberNavController
 import com.example.kivank.presentation.components.ShowLoadingAlertDialog
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
 import com.example.kivank.R
+import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.components.LoginTextField
 
 @Composable
 fun LoginView(
-    viewModel: LoginViewModel = viewModel(),
-    navController: NavController
-) {
+    sessionViewModel: SessionViewModel,
+    navController: NavController,
+    viewModel: LoginViewModel = viewModel()
+){
 
     var identificationNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -88,6 +88,7 @@ fun LoginView(
                 viewModel.login(identificationNumber, password) { success, message ->
                     showLoadingAlert = false
                     if (success) {
+                        sessionViewModel.identificationNumber = identificationNumber
                         navController.navigate("home")
                     } else {
                         titleDialog = R.string.dialog_error_title
@@ -128,7 +129,7 @@ fun LoginView(
 fun LoginViewPreview() {
     val navController = rememberNavController()
     LoginView(
+        sessionViewModel = viewModel(),
         navController = navController
     )
-
 }

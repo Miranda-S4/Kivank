@@ -1,8 +1,10 @@
-package com.example.kivank.domain.repository
+package com.example.kivank.data.repository
+
 import android.os.Handler
 import android.os.Looper
 import com.example.kivank.R
 import com.example.kivank.domain.model.User
+import com.example.kivank.domain.repository.AuthRepository
 
 class FakeAuthRepositoryImpl : AuthRepository {
 

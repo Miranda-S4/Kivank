@@ -23,7 +23,7 @@
     <string name="text_no_account">¿Todavia no tienes cuenta en Kivank?</string>
     <string name="text_register">Regístrate acá</string>
     <string name="register_success_message">Cuenta creada exitosamente\n</string>
-    <string name="home_welcome">Bienvenido/a</string>
+    <string name="btn_logout">Cerrar sesión</string>
 
 
 </resources>
