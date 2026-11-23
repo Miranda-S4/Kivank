@@ -29,10 +29,10 @@ fun HomeView(
 ) {
     remember {
         viewModel.loadUser(sessionViewModel.identificationNumber)
+        viewModel.loadAccount(sessionViewModel.identificationNumber)
         true
     }
 
-    // Loading
     if (viewModel.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
@@ -40,7 +40,6 @@ fun HomeView(
         return
     }
 
-    // Datos
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -49,6 +48,8 @@ fun HomeView(
         verticalArrangement = Arrangement.Center
     ) {
         Text(text = "Hola, ${viewModel.fullName}", fontSize = 28.sp)
+        Text(text = "tipo de cuenta: ${viewModel.accountType}")
+        Text(text = "Saldo disponible:${viewModel.balance}")
         Spacer(modifier = Modifier.height(16.dp))
 
         Spacer(modifier = Modifier.height(32.dp))

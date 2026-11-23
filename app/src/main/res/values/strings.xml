@@ -24,6 +24,7 @@
     <string name="text_register">Regístrate acá</string>
     <string name="register_success_message">Cuenta creada exitosamente\n</string>
     <string name="btn_logout">Cerrar sesión</string>
+    <string name="account_exists_already">Ya existe una cuenta con esta identificación</string>
 
 
 </resources>
