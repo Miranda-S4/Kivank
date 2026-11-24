@@ -25,6 +25,17 @@
     <string name="register_success_message">Cuenta creada exitosamente\n</string>
     <string name="btn_logout">Cerrar sesión</string>
     <string name="account_exists_already">Ya existe una cuenta con esta identificación</string>
+    <string name="invalid_amount">No hay fondos suficientes para depositar</string>
+    <string name="deposit_succesful">Deposito realizado exitosamente a la cuenta</string>
+    <string name="not_enougn_balance">retiro mayor a los fondos que posee, ingrese un valor válido\n</string>
+    <string name="invalid_amount_withdraw">Digite un valor válido para retirar</string>
+    <string name="less_than_zero_withdraw">No puede retirar un valor menor a cero</string>
+    <string name="amount_bigger_than_balance">No puede retirar una cantidad mayor que sus fondos</string>
+    <string name="successful_withdraw">Retiro realizado exitosamente</string>
+    <string name="label_password_login">Ingresa tu contraseña</string>
+    <string name="invalid_amount_deposit">Deposite un valor mayor a cero\n</string>
+    <string name="btn_deposit">Depositar</string>
+    <string name="btn_withdraw">Retirar</string>
 
 
 </resources>

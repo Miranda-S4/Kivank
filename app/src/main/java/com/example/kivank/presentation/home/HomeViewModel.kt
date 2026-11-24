@@ -8,6 +8,7 @@ import com.example.kivank.data.repository.FakeAccountRepositoryImpl
 import com.example.kivank.data.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.repository.AuthRepository
+import com.example.kivank.R
 
 class HomeViewModel(
     private val authRepository: AuthRepository = FakeAuthRepositoryImpl(),
@@ -52,5 +53,45 @@ class HomeViewModel(
                 errorMessage = msg
             }
         }
+    }
+
+    fun deposit(documentNumber: String, amount: Double, onResult: (Boolean, Int)->Unit){
+        if (amount <= 0){
+            onResult(false, R.string.invalid_amount_deposit)
+            return
+        }
+        val newBalance = balance + amount
+        accountRepository.updateBalance(documentNumber, newBalance){ success, msg ->
+            if (success){
+                balance = newBalance
+                onResult(true, R.string.deposit_succesful)
+            }
+            else{
+                onResult(false, msg)
+            }
+        }
+
+    }
+
+    fun withdraw(documentNumber: String, amount: Double, onResult: (Boolean, Int)-> Unit){
+        if (amount <= 0){
+            onResult(false, R.string.less_than_zero_withdraw)
+            return
+        }
+        if(amount > balance){
+            onResult(false, R.string.amount_bigger_than_balance)
+            return
+        }
+        val newBalance = balance - amount
+        accountRepository.updateBalance(documentNumber, newBalance) { success, msg ->
+            if (success){
+                balance = newBalance
+                onResult(true, R.string.successful_withdraw)
+            }
+            else{
+                onResult(false, msg)
+            }
+        }
+
     }
 }

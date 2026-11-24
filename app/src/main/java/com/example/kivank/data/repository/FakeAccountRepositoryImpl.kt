@@ -1,5 +1,6 @@
 package com.example.kivank.data.repository
 
+import com.example.kivank.R
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.model.Account
 
@@ -30,6 +31,28 @@ class FakeAccountRepositoryImpl : AccountRepository {
             )
             accounts.add(newAccount)
             onResult(true, newAccount, 0)
+        }
+    }
+
+    override fun updateBalance(documentNumber: String, newBalance: Double, onResult: (Boolean, Int) -> Unit) {
+        var found = false
+        var i = 0
+        while (i < accounts.size) {
+            if (accounts[i].documentNumber == documentNumber) {
+                accounts[i] = Account(
+                    documentNumber = accounts[i].documentNumber,
+                    balance = newBalance,
+                    accountType = accounts[i].accountType
+                )
+                found = true
+                break
+            }
+            i = i + 1
+        }
+        if (found) {
+            onResult(true, 0)
+        } else {
+            onResult(false, R.string.error_login_failed)
         }
     }
 }

@@ -77,7 +77,7 @@ fun LoginView(
         LoginTextField(
             value = password,
             onValueChange = {password = it},
-            labelRes = R.string.label_password
+            labelRes = R.string.label_password_login
         )
 
         Spacer(modifier = Modifier.height(32.dp))
