@@ -9,23 +9,22 @@ import com.example.kivank.data.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.repository.AuthRepository
 import com.example.kivank.R
+import com.example.kivank.domain.model.Transaction
 
 class HomeViewModel(
     private val authRepository: AuthRepository = FakeAuthRepositoryImpl(),
     private val accountRepository: AccountRepository = FakeAccountRepositoryImpl()
 ) : ViewModel() {
-
     var fullName by mutableStateOf("")
     var identificationNumber by mutableStateOf("")
     var email by mutableStateOf("")
     var phoneNumber by mutableStateOf("")
-
     var balance by mutableStateOf(0.0)
     var accountType by mutableStateOf("")
-
     var isLoading by mutableStateOf(false)
     var isLoadingAccount by mutableStateOf(false)
     var errorMessage by mutableStateOf(0)
+    var transactions by mutableStateOf<List<Transaction>>(emptyList())
 
     fun loadUser(documentNumber: String) {
         isLoading = true
@@ -49,6 +48,7 @@ class HomeViewModel(
             if (success && account != null) {
                 balance = account.balance
                 accountType = account.accountType
+                transactions = account.transactions
             } else {
                 errorMessage = msg
             }
@@ -61,9 +61,10 @@ class HomeViewModel(
             return
         }
         val newBalance = balance + amount
-        accountRepository.updateBalance(documentNumber, newBalance){ success, msg ->
+        accountRepository.updateBalance(documentNumber, newBalance, R.string.type_deposit, amount){ success, msg ->
             if (success){
                 balance = newBalance
+                loadAccount(documentNumber)
                 onResult(true, R.string.deposit_succesful)
             }
             else{
@@ -83,9 +84,10 @@ class HomeViewModel(
             return
         }
         val newBalance = balance - amount
-        accountRepository.updateBalance(documentNumber, newBalance) { success, msg ->
+        accountRepository.updateBalance(documentNumber, newBalance, R.string.type_withdraw, amount) { success, msg ->
             if (success){
                 balance = newBalance
+                loadAccount(documentNumber)
                 onResult(true, R.string.successful_withdraw)
             }
             else{

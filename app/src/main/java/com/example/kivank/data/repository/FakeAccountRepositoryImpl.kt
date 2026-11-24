@@ -3,6 +3,7 @@ package com.example.kivank.data.repository
 import com.example.kivank.R
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.model.Account
+import com.example.kivank.domain.model.Transaction
 
 class FakeAccountRepositoryImpl : AccountRepository {
     private val accounts = mutableListOf(
@@ -34,15 +35,33 @@ class FakeAccountRepositoryImpl : AccountRepository {
         }
     }
 
-    override fun updateBalance(documentNumber: String, newBalance: Double, onResult: (Boolean, Int) -> Unit) {
+    override fun updateBalance(
+        documentNumber: String,
+        newBalance: Double,
+        typeRes: Int,
+        amount: Double,
+        onResult: (Boolean, Int) -> Unit
+    ) {
         var found = false
         var i = 0
         while (i < accounts.size) {
             if (accounts[i].documentNumber == documentNumber) {
+                val newTransaction = Transaction(
+                    typeRes = typeRes,
+                    amount = amount,
+                    balanceAfter = newBalance
+                )
+                val newTransactions = mutableListOf<Transaction>()
+                for (t in accounts[i].transactions) {
+                    newTransactions.add(t)
+                }
+                newTransactions.add(newTransaction)
+
                 accounts[i] = Account(
                     documentNumber = accounts[i].documentNumber,
                     balance = newBalance,
-                    accountType = accounts[i].accountType
+                    accountType = accounts[i].accountType,
+                    transactions = newTransactions
                 )
                 found = true
                 break

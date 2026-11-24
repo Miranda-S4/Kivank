@@ -36,6 +36,17 @@
     <string name="invalid_amount_deposit">Deposite un valor mayor a cero\n</string>
     <string name="btn_deposit">Depositar</string>
     <string name="btn_withdraw">Retirar</string>
-
-
+    <string name="log_Out">Cerrar sesión</string>
+    <string name="greeting_home">"Bienvenido/a de vuelta, "</string>
+    <string name="account_type_home">"Tipo de cuenta: "</string>
+    <string name="current_balance">"Tu saldo disponible: "</string>
+    <string name="amount_home">Monto</string>
+    <string name="type_deposit">Depósito</string>
+    <string name="type_withdraw">Retiro</string>
+    <string name="transaction_history">"Historial de movimientos: "</string>
+    <string name="empty_history">No hay transacciones recientes</string>
+    <string name="available_balance">Saldo disponible</string>
+    <string name="movements_title">Movimientos</string>
+    <string name="amount_hint">Monto</string>
+    <string name="logout">Cerrar sesión</string>
 </resources>
