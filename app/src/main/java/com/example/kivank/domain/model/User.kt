@@ -5,5 +5,5 @@ data class User (
     val phoneNumber: String,
     val identificationNumber: String,
     val email: String,
-    val password: String,
+    val password: String
 )

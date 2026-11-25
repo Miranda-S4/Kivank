@@ -7,7 +7,7 @@ import com.example.kivank.data.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.usecase.RegisterUseCase
 
 class RegisterViewModel(
-    private val registerUseCase: RegisterUseCase = RegisterUseCase(FakeAuthRepositoryImpl())
+    private val registerUseCase: RegisterUseCase = RegisterUseCase(FakeAuthRepositoryImpl)
 ) : ViewModel() {
 
     fun register(

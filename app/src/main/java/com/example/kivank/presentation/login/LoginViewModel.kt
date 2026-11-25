@@ -5,7 +5,7 @@ import com.example.kivank.data.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.usecase.LoginUseCase
 
 class LoginViewModel(
-    private val loginUseCase: LoginUseCase = LoginUseCase(FakeAuthRepositoryImpl())
+    private val loginUseCase: LoginUseCase = LoginUseCase(FakeAuthRepositoryImpl)
 ) : ViewModel() {
 
     fun login(documentNumber: String, password: String, onResult: (Boolean, Int) -> Unit) {

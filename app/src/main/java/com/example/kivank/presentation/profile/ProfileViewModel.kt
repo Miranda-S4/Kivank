@@ -8,7 +8,7 @@ import com.example.kivank.data.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.repository.AuthRepository
 
 class ProfileViewModel(
-    private val authRepository: AuthRepository = FakeAuthRepositoryImpl()
+    private val authRepository: AuthRepository = FakeAuthRepositoryImpl
 ) : ViewModel() {
 
     var fullName by mutableStateOf("")

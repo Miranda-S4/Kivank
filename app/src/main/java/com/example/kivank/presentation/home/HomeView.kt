@@ -25,8 +25,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,6 +42,7 @@ import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.components.ActionButton
 import com.example.kivank.presentation.components.ProfileButton
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
+import com.example.kivank.presentation.components.VisibilityButton
 
 @Composable
 fun HomeView(
@@ -57,6 +60,7 @@ fun HomeView(
     var showMessageAlert by remember { mutableStateOf(false) }
     var titleDialog by remember { mutableIntStateOf(0) }
     var messageDialog by remember { mutableIntStateOf(0) }
+    var mostrarSaldo by remember { mutableStateOf(true) }
 
     if (showMessageAlert) {
         ShowMessageAlertDialog(
@@ -78,7 +82,7 @@ fun HomeView(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
-        ){
+        ) {
             ProfileButton(
                 onClick = {
                     navController.navigate("profile") {
@@ -104,17 +108,24 @@ fun HomeView(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = stringResource(id = R.string.current_balance),
-            fontSize = 12.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = "$${formatMoney(viewModel.balance)}",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = if (mostrarSaldo) "$${formatMoney(viewModel.balance)}" else "$***,***",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            VisibilityButton(
+                isVisible = mostrarSaldo,
+                onClick = { mostrarSaldo = !mostrarSaldo }
+            )
+        }
+
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -138,8 +149,12 @@ fun HomeView(
                 modifier = Modifier.weight(1f),
                 onClick = {
                     val amount = amountText.toDoubleOrNull() ?: 0.0
-                    viewModel.deposit(sessionViewModel.identificationNumber, amount) { success, msg ->
-                        titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
+                    viewModel.deposit(
+                        sessionViewModel.identificationNumber,
+                        amount
+                    ) { success, msg ->
+                        titleDialog =
+                            if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
                         showMessageAlert = true
                         amountText = ""
@@ -151,14 +166,28 @@ fun HomeView(
                 modifier = Modifier.weight(1f),
                 onClick = {
                     val amount = amountText.toDoubleOrNull() ?: 0.0
-                    viewModel.withdraw(sessionViewModel.identificationNumber, amount) { success, msg ->
-                        titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
+                    viewModel.withdraw(
+                        sessionViewModel.identificationNumber,
+                        amount
+                    ) { success, msg ->
+                        titleDialog =
+                            if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
                         showMessageAlert = true
                         amountText = ""
                     }
                 }
             )
+
+
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedButton(
+            onClick = { navController.navigate("transfer") },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(id = R.string.transfer_title))
         }
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -189,7 +218,7 @@ fun HomeView(
                     Column {
                         Text(text = tipo, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            text = "Saldo: $${formatMoney(t.balanceAfter)}",
+                            text = "${stringResource(id = R.string.home_balance)}$${formatMoney(t.balanceAfter)}",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -212,9 +241,9 @@ fun HomeView(
                 sessionViewModel.identificationNumber = ""
                 navController.navigate("login")
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
 
-        ) {
+            ) {
             Text(text = stringResource(id = R.string.log_Out))
         }
 

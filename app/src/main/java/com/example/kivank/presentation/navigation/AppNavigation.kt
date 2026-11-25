@@ -10,6 +10,7 @@ import com.example.kivank.presentation.home.HomeView
 import com.example.kivank.presentation.login.LoginView
 import com.example.kivank.presentation.profile.ProfileView
 import com.example.kivank.presentation.register.RegisterView
+import com.example.kivank.presentation.transfer.TransferView
 
 @Composable
 fun AppNavigation() {
@@ -28,6 +29,9 @@ fun AppNavigation() {
         }
         composable(route = "profile"){
             ProfileView(navController = navController, sessionViewModel = sessionViewModel)
+        }
+        composable(route = "transfer"){
+            TransferView(navController = navController, sessionViewModel = sessionViewModel)
         }
     }
 }

@@ -4,7 +4,8 @@ import com.example.kivank.R
 import com.example.kivank.domain.model.User
 import com.example.kivank.domain.repository.AuthRepository
 
-class FakeAuthRepositoryImpl : AuthRepository {
+
+object FakeAuthRepositoryImpl : AuthRepository {
 
     private val users = mutableListOf(
         User(
@@ -46,7 +47,6 @@ class FakeAuthRepositoryImpl : AuthRepository {
             onResult(true, R.string.register_success_message)
         }
     }
-
     override fun getUser(documentNumber: String, onResult: (Boolean, User?, Int) -> Unit) {
         var found: User? = null
         for (u in users) {

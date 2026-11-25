@@ -55,4 +55,18 @@
     <string name="phoneNumber_profile_account">"Tu número de teléfono: "</string>
     <string name="back_profile_btn">Volver</string>
     <string name="my_profile">Perfil</string>
+    <string name="home_balance">Saldo:</string>
+    <string name="transfer_send">Transferencia realizada exitosamente</string>
+    <string name="type_transfer_received">Transferencia recibida\n</string>
+    <string name="error_destination_not_found">Error, digite una cuenta válida</string>
+    <string name="error_same_account">Error, se encuentra enviando dinero a su propia cuenta</string>
+    <string name="error_invalid_amount">Cantidad a enviar inválida</string>
+    <string name="transfer_title">Transfiere tu dinero a otras cuentas bancarias</string>
+    <string name="label_destination_account">Cuenta destino a transferir</string>
+    <string name="btn_transfer">Realizar transferencia</string>
+    <string name="account_not_found">Cuenta no encontrada</string>
+    <string name="account_destination_not_found">Cuenta destino no encontrada</string>
+    <string name="invalid_ammount_send">Valor a enviar inválido, envíe una cantidada mayor a cero</string>
+    <string name="not_enough_funds_transfer">No cuenta con los suficientes fondos que desea trasnferir</string>
+    <string name="transfer_success">Transferencia exitosa</string>
 </resources>

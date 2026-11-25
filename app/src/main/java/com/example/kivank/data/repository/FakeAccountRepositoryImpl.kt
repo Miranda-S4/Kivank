@@ -5,7 +5,7 @@ import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.model.Account
 import com.example.kivank.domain.model.Transaction
 
-class FakeAccountRepositoryImpl : AccountRepository {
+object FakeAccountRepositoryImpl : AccountRepository {
     private val accounts = mutableListOf(
         Account(
             documentNumber = "12345678",
@@ -33,6 +33,97 @@ class FakeAccountRepositoryImpl : AccountRepository {
             accounts.add(newAccount)
             onResult(true, newAccount, 0)
         }
+    }
+
+    override fun transfer(
+        fromDocument: String,
+        toDocument: String,
+        amount: Double,
+        onResult: (Boolean, Int) -> Unit
+    ) {
+        var cuentaOrigen: Account? = null
+        for (a in accounts) {
+            if (a.documentNumber == fromDocument) {
+                cuentaOrigen = a
+                break
+            }
+        }
+
+        var cuentaDestino: Account? = null
+        for (a in accounts) {
+            if (a.documentNumber == toDocument) {
+                cuentaDestino = a
+                break
+            }
+        }
+
+        if (cuentaOrigen == null) {
+            onResult(false, R.string.account_not_found)
+            return
+        }
+        if (cuentaDestino == null) {
+            onResult(false, R.string.account_destination_not_found)
+            return
+        }
+        if (amount <= 0) {
+            onResult(false, R.string.invalid_ammount_send)
+            return
+        }
+        if (amount > cuentaOrigen.balance) {
+            onResult(false, R.string.not_enough_funds_transfer)
+            return
+        }
+
+        val nuevoSaldoOrigen = cuentaOrigen.balance - amount
+        val nuevoSaldoDestino = cuentaDestino.balance + amount
+
+        var i = 0
+        while (i < accounts.size) {
+            if (accounts[i].documentNumber == fromDocument) {
+                val nuevaTransaccion = Transaction(
+                    typeRes = R.string.transfer_send,
+                    amount = amount,
+                    balanceAfter = nuevoSaldoOrigen
+                )
+                val nuevasTransacciones = mutableListOf<Transaction>()
+                for (t in accounts[i].transactions) nuevasTransacciones.add(t)
+                nuevasTransacciones.add(nuevaTransaccion)
+
+                accounts[i] = Account(
+                    documentNumber = accounts[i].documentNumber,
+                    balance = nuevoSaldoOrigen,
+                    accountType = accounts[i].accountType,
+                    transactions = nuevasTransacciones
+                )
+                break
+            }
+            i = i + 1
+        }
+
+        i = 0
+        while (i < accounts.size) {
+            if (accounts[i].documentNumber == toDocument) {
+                val nuevaTransaccion = Transaction(
+                    typeRes = R.string.type_transfer_received,
+                    amount = amount,
+                    balanceAfter = nuevoSaldoDestino
+                )
+                val nuevasTransacciones = mutableListOf<Transaction>()
+                for (t in accounts[i].transactions) nuevasTransacciones.add(t)
+                nuevasTransacciones.add(nuevaTransaccion)
+
+                accounts[i] = Account(
+                    documentNumber = accounts[i].documentNumber,
+                    balance = nuevoSaldoDestino,
+                    accountType = accounts[i].accountType,
+                    transactions = nuevasTransacciones
+                )
+                break
+            }
+            i = i + 1
+        }
+
+        onResult(true, R.string.transfer_success)
     }
 
     override fun updateBalance(

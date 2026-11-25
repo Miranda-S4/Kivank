@@ -12,8 +12,8 @@ import com.example.kivank.R
 import com.example.kivank.domain.model.Transaction
 
 class HomeViewModel(
-    private val authRepository: AuthRepository = FakeAuthRepositoryImpl(),
-    private val accountRepository: AccountRepository = FakeAccountRepositoryImpl()
+    private val authRepository: AuthRepository = FakeAuthRepositoryImpl,
+    private val accountRepository: AccountRepository = FakeAccountRepositoryImpl
 ) : ViewModel() {
     var fullName by mutableStateOf("")
     var identificationNumber by mutableStateOf("")
