@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.home.HomeView
 import com.example.kivank.presentation.login.LoginView
+import com.example.kivank.presentation.profile.ProfileView
 import com.example.kivank.presentation.register.RegisterView
 
 @Composable
@@ -24,6 +25,9 @@ fun AppNavigation() {
         }
         composable("home") {
             HomeView(navController = navController, sessionViewModel = sessionViewModel)
+        }
+        composable(route = "profile"){
+            ProfileView(navController = navController, sessionViewModel = sessionViewModel)
         }
     }
 }

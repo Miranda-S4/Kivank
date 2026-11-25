@@ -12,10 +12,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -24,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -32,8 +35,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.kivank.R
+import com.example.kivank.presentation.utils.formatMoney
 import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.components.ActionButton
+import com.example.kivank.presentation.components.ProfileButton
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
 
 @Composable
@@ -68,11 +73,29 @@ fun HomeView(
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.Start
     ) {
+        Spacer(modifier = Modifier.height(30.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ){
+            ProfileButton(
+                onClick = {
+                    navController.navigate("profile") {
+                    }
+                }
+            )
+        }
+        Spacer(modifier = Modifier.height(30.dp))
+
+
         Text(
             text = "${stringResource(id = R.string.greeting_home)} ${viewModel.fullName}",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold
         )
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(
             text = "${stringResource(id = R.string.account_type_home)} ${viewModel.accountType}",
             fontSize = 14.sp,
@@ -87,7 +110,7 @@ fun HomeView(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
-            text = "$${viewModel.balance}",
+            text = "$${formatMoney(viewModel.balance)}",
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
@@ -155,7 +178,7 @@ fun HomeView(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
-            for (t in viewModel.transactions) {
+            for (t in viewModel.transactions.reversed()) {
                 val tipo = stringResource(id = t.typeRes)
                 Row(
                     modifier = Modifier
@@ -166,13 +189,14 @@ fun HomeView(
                     Column {
                         Text(text = tipo, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            text = "Saldo: $${t.balanceAfter}",
+                            text = "Saldo: $${formatMoney(t.balanceAfter)}",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+
                     }
                     Text(
-                        text = "$${t.amount}",
+                        text = "$${formatMoney(t.amount)}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -189,6 +213,7 @@ fun HomeView(
                 navController.navigate("login")
             },
             modifier = Modifier.fillMaxWidth()
+
         ) {
             Text(text = stringResource(id = R.string.log_Out))
         }

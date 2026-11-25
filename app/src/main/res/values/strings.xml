@@ -49,4 +49,10 @@
     <string name="movements_title">Movimientos</string>
     <string name="amount_hint">Monto</string>
     <string name="logout">Cerrar sesión</string>
+    <string name="name_profile_account">"Tu nombre: "</string>
+    <string name="document_profile_account">"Tu cédula: "</string>
+    <string name="email_profile_account">"Tu correo electrónico: "</string>
+    <string name="phoneNumber_profile_account">"Tu número de teléfono: "</string>
+    <string name="back_profile_btn">Volver</string>
+    <string name="my_profile">Perfil</string>
 </resources>
