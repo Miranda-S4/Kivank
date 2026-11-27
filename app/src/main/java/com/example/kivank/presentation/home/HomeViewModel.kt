@@ -4,12 +4,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.example.kivank.data.repository.FakeAccountRepositoryImpl
-import com.example.kivank.data.repository.FakeAuthRepositoryImpl
+import com.example.kivank.data.datasource.repository.FakeAccountRepositoryImpl
+import com.example.kivank.data.datasource.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.repository.AuthRepository
 import com.example.kivank.R
 import com.example.kivank.domain.model.Transaction
+import com.example.kivank.presentation.SessionViewModel
 
 class HomeViewModel(
     private val authRepository: AuthRepository = FakeAuthRepositoryImpl,
@@ -41,7 +42,7 @@ class HomeViewModel(
         }
     }
 
-    fun loadAccount(documentNumber: String) {
+    fun loadAccount(documentNumber: String, sessionViewModel: SessionViewModel) {
         isLoadingAccount = true
         accountRepository.getAccount(documentNumber) { success, account, msg ->
             isLoadingAccount = false
@@ -49,32 +50,32 @@ class HomeViewModel(
                 balance = account.balance
                 accountType = account.accountType
                 transactions = account.transactions
+                sessionViewModel.currentBalance = account.balance
             } else {
                 errorMessage = msg
             }
         }
     }
 
-    fun deposit(documentNumber: String, amount: Double, onResult: (Boolean, Int)->Unit){
-        if (amount <= 0){
+    fun deposit(documentNumber: String, amount: Double, sessionViewModel: SessionViewModel, onResult: (Boolean, Int) -> Unit) {
+        if (amount <= 0) {
             onResult(false, R.string.invalid_amount_deposit)
             return
         }
         val newBalance = balance + amount
-        accountRepository.updateBalance(documentNumber, newBalance, R.string.type_deposit, amount){ success, msg ->
-            if (success){
+        accountRepository.updateBalance(documentNumber, newBalance, R.string.type_deposit, amount) { success, msg ->
+            if (success) {
                 balance = newBalance
-                loadAccount(documentNumber)
+                sessionViewModel.currentBalance = newBalance
+                loadAccount(documentNumber, sessionViewModel)
                 onResult(true, R.string.deposit_succesful)
-            }
-            else{
+            } else {
                 onResult(false, msg)
             }
         }
-
     }
 
-    fun withdraw(documentNumber: String, amount: Double, onResult: (Boolean, Int)-> Unit){
+    fun withdraw(documentNumber: String, amount: Double, sessionViewModel: SessionViewModel, onResult: (Boolean, Int) -> Unit){
         if (amount <= 0){
             onResult(false, R.string.less_than_zero_withdraw)
             return
@@ -87,7 +88,8 @@ class HomeViewModel(
         accountRepository.updateBalance(documentNumber, newBalance, R.string.type_withdraw, amount) { success, msg ->
             if (success){
                 balance = newBalance
-                loadAccount(documentNumber)
+                sessionViewModel.currentBalance = newBalance
+                loadAccount(documentNumber, sessionViewModel)
                 onResult(true, R.string.successful_withdraw)
             }
             else{

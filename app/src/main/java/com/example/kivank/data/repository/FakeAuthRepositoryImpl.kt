@@ -1,4 +1,4 @@
-package com.example.kivank.data.repository
+package com.example.kivank.data.datasource.repository
 
 import com.example.kivank.R
 import com.example.kivank.domain.model.User

@@ -12,12 +12,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,10 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,12 +32,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.kivank.R
-import com.example.kivank.presentation.utils.formatMoney
 import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.components.ActionButton
+import com.example.kivank.presentation.components.ConfirmLogout
 import com.example.kivank.presentation.components.ProfileButton
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
 import com.example.kivank.presentation.components.VisibilityButton
+import com.example.kivank.presentation.utils.formatMoney
 
 @Composable
 fun HomeView(
@@ -52,7 +48,7 @@ fun HomeView(
 ) {
     remember {
         viewModel.loadUser(sessionViewModel.identificationNumber)
-        viewModel.loadAccount(sessionViewModel.identificationNumber)
+        viewModel.loadAccount(sessionViewModel.identificationNumber, sessionViewModel)
         true
     }
 
@@ -61,12 +57,24 @@ fun HomeView(
     var titleDialog by remember { mutableIntStateOf(0) }
     var messageDialog by remember { mutableIntStateOf(0) }
     var mostrarSaldo by remember { mutableStateOf(true) }
+    var showLogoutDialog by remember { mutableStateOf(false) }
 
     if (showMessageAlert) {
         ShowMessageAlertDialog(
             onConfirmation = { showMessageAlert = false },
             dialogTitle = titleDialog,
             dialogText = messageDialog
+        )
+    }
+
+    if (showLogoutDialog) {
+        ConfirmLogout(
+            onConfirm = {
+                showLogoutDialog = false
+                sessionViewModel.identificationNumber = ""
+                navController.navigate("login")
+            },
+            onDismiss = { showLogoutDialog = false }
         )
     }
 
@@ -92,7 +100,6 @@ fun HomeView(
         }
         Spacer(modifier = Modifier.height(30.dp))
 
-
         Text(
             text = "${stringResource(id = R.string.greeting_home)} ${viewModel.fullName}",
             fontSize = 26.sp,
@@ -114,7 +121,7 @@ fun HomeView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (mostrarSaldo) "$${formatMoney(viewModel.balance)}" else "$***,***",
+                text = if (mostrarSaldo) "$${formatMoney(sessionViewModel.currentBalance)}" else "$***,***",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -125,7 +132,6 @@ fun HomeView(
                 onClick = { mostrarSaldo = !mostrarSaldo }
             )
         }
-
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -151,10 +157,10 @@ fun HomeView(
                     val amount = amountText.toDoubleOrNull() ?: 0.0
                     viewModel.deposit(
                         sessionViewModel.identificationNumber,
-                        amount
+                        amount,
+                        sessionViewModel // 👈 Pásalo aquí
                     ) { success, msg ->
-                        titleDialog =
-                            if (success) R.string.dialog_success_title else R.string.dialog_error_title
+                        titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
                         showMessageAlert = true
                         amountText = ""
@@ -168,19 +174,18 @@ fun HomeView(
                     val amount = amountText.toDoubleOrNull() ?: 0.0
                     viewModel.withdraw(
                         sessionViewModel.identificationNumber,
-                        amount
+                        amount,
+                        sessionViewModel // 👈 Pásalo aquí
                     ) { success, msg ->
-                        titleDialog =
-                            if (success) R.string.dialog_success_title else R.string.dialog_error_title
+                        titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
                         showMessageAlert = true
                         amountText = ""
                     }
                 }
             )
-
-
         }
+
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedButton(
@@ -191,6 +196,14 @@ fun HomeView(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
+
+        OutlinedButton(
+            onClick = { navController.navigate("savings") },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Mis Cajas de Ahorro")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = stringResource(id = R.string.transaction_history),
@@ -218,11 +231,15 @@ fun HomeView(
                     Column {
                         Text(text = tipo, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                         Text(
-                            text = "${stringResource(id = R.string.home_balance)}$${formatMoney(t.balanceAfter)}",
+                            text = "${stringResource(id = R.string.home_balance)} $${formatMoney(t.balanceAfter)}",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-
+                        Text(
+                            text = t.date,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                     Text(
                         text = "$${formatMoney(t.amount)}",
@@ -237,13 +254,9 @@ fun HomeView(
         Spacer(modifier = Modifier.height(32.dp))
 
         OutlinedButton(
-            onClick = {
-                sessionViewModel.identificationNumber = ""
-                navController.navigate("login")
-            },
-            modifier = Modifier.fillMaxWidth(),
-
-            ) {
+            onClick = { showLogoutDialog = true },
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text(text = stringResource(id = R.string.log_Out))
         }
 

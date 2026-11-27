@@ -1,5 +1,8 @@
-package com.example.kivank.data.repository
-
+package com.example.kivank.data.datasource.repository
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import com.example.kivank.R
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.model.Account
@@ -13,6 +16,11 @@ object FakeAccountRepositoryImpl : AccountRepository {
             accountType = "Ahorros"
         )
     )
+    private fun getCurrentDate(): String {
+        val formato = SimpleDateFormat("dd MMM, HH:mm", Locale.forLanguageTag("es-CO"))
+        formato.timeZone = TimeZone.getTimeZone("America/Bogota")
+        return formato.format(Date())
+    }
 
     override fun getAccount(documentNumber: String, onResult: (Boolean, Account?, Int) -> Unit) {
         var found: Account? = null
@@ -83,7 +91,8 @@ object FakeAccountRepositoryImpl : AccountRepository {
                 val nuevaTransaccion = Transaction(
                     typeRes = R.string.transfer_send,
                     amount = amount,
-                    balanceAfter = nuevoSaldoOrigen
+                    balanceAfter = nuevoSaldoOrigen,
+                    date = getCurrentDate()
                 )
                 val nuevasTransacciones = mutableListOf<Transaction>()
                 for (t in accounts[i].transactions) nuevasTransacciones.add(t)
@@ -106,7 +115,8 @@ object FakeAccountRepositoryImpl : AccountRepository {
                 val nuevaTransaccion = Transaction(
                     typeRes = R.string.type_transfer_received,
                     amount = amount,
-                    balanceAfter = nuevoSaldoDestino
+                    balanceAfter = nuevoSaldoDestino,
+                    date = getCurrentDate()
                 )
                 val nuevasTransacciones = mutableListOf<Transaction>()
                 for (t in accounts[i].transactions) nuevasTransacciones.add(t)
@@ -140,7 +150,8 @@ object FakeAccountRepositoryImpl : AccountRepository {
                 val newTransaction = Transaction(
                     typeRes = typeRes,
                     amount = amount,
-                    balanceAfter = newBalance
+                    balanceAfter = newBalance,
+                    date = getCurrentDate()
                 )
                 val newTransactions = mutableListOf<Transaction>()
                 for (t in accounts[i].transactions) {

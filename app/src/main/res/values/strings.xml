@@ -69,4 +69,13 @@
     <string name="invalid_ammount_send">Valor a enviar inválido, envíe una cantidada mayor a cero</string>
     <string name="not_enough_funds_transfer">No cuenta con los suficientes fondos que desea trasnferir</string>
     <string name="transfer_success">Transferencia exitosa</string>
+    <string name="logout_title">Cerrar sesión</string>
+    <string name="logout_message">¿Quieres cerrar sesión?</string>
+    <string name="logout_confirm">Si, deseo cerrar sesión</string>
+    <string name="logout_cancel">Cancelar</string>
+    <string name="error_insufficient_funds">Fondos a agregar insuficientes</string>
+    <string name="box_created_success">Caja de ahorros creada exitosamente</string>
+    <string name="money_added_to_box_success">Dinero añadido a tu caja exitosamente</string>
+    <string name="create_saving_box">Crear caja de ahorro</string>
+    <string name="type_savings_deposit">Ahorro en caja</string>
 </resources>

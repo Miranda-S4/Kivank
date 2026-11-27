@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.kivank.R
-import com.example.kivank.data.repository.FakeAccountRepositoryImpl
 import com.example.kivank.presentation.SessionViewModel
 import com.example.kivank.presentation.components.ActionButton
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
@@ -101,12 +100,10 @@ fun TransferView(
         Spacer(modifier = Modifier.height(24.dp))
 
         OutlinedButton(
-            onClick = {
-                navController.navigate("home")
-            },
+            onClick = { navController.navigate("home") },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(stringResource(id = R.string.back_profile_btn))
+            Text("Volver")
         }
     }
 }

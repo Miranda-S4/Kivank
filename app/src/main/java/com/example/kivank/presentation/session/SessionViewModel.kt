@@ -7,4 +7,5 @@ import androidx.lifecycle.ViewModel
 
 class SessionViewModel : ViewModel() {
     var identificationNumber by mutableStateOf("")
+    var currentBalance by mutableStateOf(0.0)
 }

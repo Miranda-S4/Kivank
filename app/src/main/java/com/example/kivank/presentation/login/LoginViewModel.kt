@@ -1,7 +1,7 @@
 package com.example.kivank.presentation.login
 
 import androidx.lifecycle.ViewModel
-import com.example.kivank.data.repository.FakeAuthRepositoryImpl
+import com.example.kivank.data.datasource.repository.FakeAuthRepositoryImpl
 import com.example.kivank.domain.usecase.LoginUseCase
 
 class LoginViewModel(
