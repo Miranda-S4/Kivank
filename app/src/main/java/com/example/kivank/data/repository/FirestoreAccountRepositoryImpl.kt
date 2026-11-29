@@ -46,11 +46,7 @@ class FirestoreAccountRepositoryImpl(
                         onResult(true, account, 0)
                     }
                 } else {
-                    // Si no existe, la creamos
-                    val newAcc = mapOf("balance" to 0.0, "accountType" to "Ahorros")
-                    dataSource.saveAccount(documentNumber, newAcc).addOnSuccessListener {
-                        onResult(true, Account(documentNumber, 0.0, "Ahorros", emptyList()), 0)
-                    }
+                    onResult(false, null, R.string.account_not_found)
                 }
             }
             .addOnFailureListener { onResult(false, null, R.string.error_login_failed) }

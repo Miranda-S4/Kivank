@@ -88,4 +88,7 @@
     <string name="name_saving_box">Nombre de tu caja de ahorro</string>
     <string name="user_profile_title">Mi perfil</string>
     <string name="saving_box_goal">Meta</string>
+    <string name="hide_balance">OCultar saldo</string>
+    <string name="show_balance">Mostrar saldo</string>
+    <string name="profile">Perfil</string>
 </resources>

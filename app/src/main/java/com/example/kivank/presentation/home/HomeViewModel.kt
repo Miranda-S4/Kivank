@@ -22,15 +22,12 @@ class HomeViewModel(
     var phoneNumber by mutableStateOf("")
     var balance by mutableStateOf(0.0)
     var accountType by mutableStateOf("")
-    var isLoading by mutableStateOf(false)
-    var isLoadingAccount by mutableStateOf(false)
+
     var errorMessage by mutableStateOf(0)
     var transactions by mutableStateOf<List<Transaction>>(emptyList())
 
     fun loadUser(documentNumber: String) {
-        isLoading = true
         authRepository.getUser(documentNumber) { success, user, msg ->
-            isLoading = false
             if (success && user != null) {
                 fullName = user.fullName
                 identificationNumber = user.identificationNumber
@@ -43,9 +40,7 @@ class HomeViewModel(
     }
 
     fun loadAccount(documentNumber: String, sessionViewModel: SessionViewModel) {
-        isLoadingAccount = true
         accountRepository.getAccount(documentNumber) { success, account, msg ->
-            isLoadingAccount = false
             if (success && account != null) {
                 balance = account.balance
                 accountType = account.accountType

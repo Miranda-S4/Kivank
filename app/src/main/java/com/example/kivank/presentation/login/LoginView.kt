@@ -3,7 +3,6 @@ package com.example.kivank.presentation.login
 import androidx.compose.runtime.Composable
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -17,7 +16,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.example.kivank.presentation.components.ShowLoadingAlertDialog
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
 import com.example.kivank.R
 import com.example.kivank.presentation.SessionViewModel
@@ -32,15 +30,11 @@ fun LoginView(
 
     var identificationNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var showLoadingAlert by remember { mutableStateOf(false) }
     var showMessageAlert by remember { mutableStateOf(false) }
 
     var titleDialog by remember { mutableIntStateOf(0) }
     var messageDialog by remember { mutableIntStateOf(0) }
 
-    if (showLoadingAlert) {
-        ShowLoadingAlertDialog()
-    }
 
     if (showMessageAlert) {
         ShowMessageAlertDialog(
@@ -86,9 +80,7 @@ fun LoginView(
 
         Button(
             onClick = {
-                showLoadingAlert = true
                 viewModel.login(identificationNumber, password) { success, message ->
-                    showLoadingAlert = false
                     if (success) {
                         sessionViewModel.identificationNumber = identificationNumber
                         navController.navigate("home")

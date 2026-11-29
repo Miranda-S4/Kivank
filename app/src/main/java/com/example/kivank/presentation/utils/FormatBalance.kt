@@ -8,6 +8,7 @@ fun formatMoney(amount: Double): String {
 
     var resultado = ""
     var contador = 0
+
     var i = enteroTexto.length - 1
     while (i >= 0) {
         resultado = enteroTexto[i] + resultado

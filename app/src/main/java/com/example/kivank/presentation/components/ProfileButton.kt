@@ -6,7 +6,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.kivank.R
 import com.example.test.account_circle
 
 @Composable
@@ -17,7 +19,7 @@ fun ProfileButton(
     IconButton(onClick = onClick, modifier = modifier) {
         Icon(
             imageVector = account_circle,
-            contentDescription = "Perfil",
+            contentDescription = stringResource(id = R.string.profile),
             modifier = Modifier.size(60.dp)
         )
     }
