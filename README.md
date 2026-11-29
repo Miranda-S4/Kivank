@@ -1,4 +1,4 @@
-# Kivank 🏦 - Banca Digital
+# Kivank  - Banca Digital
 
 **Kivank** es una aplicación móvil de banca digital desarrollada en Android con **Jetpack Compose** y **Kotlin**. La aplicación permite a los usuarios gestionar sus finanzas personales de manera segura y eficiente, incluyendo transacciones, ahorros y perfil de usuario.
 
