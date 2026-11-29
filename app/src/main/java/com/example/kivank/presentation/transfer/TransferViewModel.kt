@@ -1,12 +1,12 @@
 package com.example.kivank.presentation.transfer
 
 import androidx.lifecycle.ViewModel
-import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.R
-import com.example.kivank.data.datasource.repository.FakeAccountRepositoryImpl
+import com.example.kivank.data.repository.FirestoreAccountRepositoryImpl
+import com.example.kivank.domain.repository.AccountRepository
 
 class TransferViewModel(
-    private val accountRepository: AccountRepository = FakeAccountRepositoryImpl
+    private val accountRepository: AccountRepository = FirestoreAccountRepositoryImpl()
 ) : ViewModel() {
 
     fun transfer(

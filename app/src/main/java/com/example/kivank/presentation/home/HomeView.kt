@@ -158,7 +158,7 @@ fun HomeView(
                     viewModel.deposit(
                         sessionViewModel.identificationNumber,
                         amount,
-                        sessionViewModel // 👈 Pásalo aquí
+                        sessionViewModel
                     ) { success, msg ->
                         titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
@@ -175,7 +175,7 @@ fun HomeView(
                     viewModel.withdraw(
                         sessionViewModel.identificationNumber,
                         amount,
-                        sessionViewModel // 👈 Pásalo aquí
+                        sessionViewModel
                     ) { success, msg ->
                         titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
                         messageDialog = msg
@@ -201,7 +201,7 @@ fun HomeView(
             onClick = { navController.navigate("savings") },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Mis Cajas de Ahorro")
+            Text(text = stringResource(id = R.string.user_boxes))
         }
         Spacer(modifier = Modifier.height(12.dp))
 

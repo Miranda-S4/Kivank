@@ -4,17 +4,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.example.kivank.data.datasource.repository.FakeAccountRepositoryImpl
-import com.example.kivank.data.datasource.repository.FakeAuthRepositoryImpl
+import com.example.kivank.R
+import com.example.kivank.data.repository.FirestoreAccountRepositoryImpl
+import com.example.kivank.data.repository.FirestoreAuthRepositoryImpl
+import com.example.kivank.domain.model.Transaction
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.repository.AuthRepository
-import com.example.kivank.R
-import com.example.kivank.domain.model.Transaction
 import com.example.kivank.presentation.SessionViewModel
 
 class HomeViewModel(
-    private val authRepository: AuthRepository = FakeAuthRepositoryImpl,
-    private val accountRepository: AccountRepository = FakeAccountRepositoryImpl
+    val authRepository: AuthRepository = FirestoreAuthRepositoryImpl(),
+    val accountRepository: AccountRepository = FirestoreAccountRepositoryImpl()
 ) : ViewModel() {
     var fullName by mutableStateOf("")
     var identificationNumber by mutableStateOf("")
@@ -75,27 +75,25 @@ class HomeViewModel(
         }
     }
 
-    fun withdraw(documentNumber: String, amount: Double, sessionViewModel: SessionViewModel, onResult: (Boolean, Int) -> Unit){
-        if (amount <= 0){
+    fun withdraw(documentNumber: String, amount: Double, sessionViewModel: SessionViewModel, onResult: (Boolean, Int) -> Unit) {
+        if (amount <= 0) {
             onResult(false, R.string.less_than_zero_withdraw)
             return
         }
-        if(amount > balance){
+        if (amount > balance) {
             onResult(false, R.string.amount_bigger_than_balance)
             return
         }
         val newBalance = balance - amount
         accountRepository.updateBalance(documentNumber, newBalance, R.string.type_withdraw, amount) { success, msg ->
-            if (success){
+            if (success) {
                 balance = newBalance
                 sessionViewModel.currentBalance = newBalance
                 loadAccount(documentNumber, sessionViewModel)
                 onResult(true, R.string.successful_withdraw)
-            }
-            else{
+            } else {
                 onResult(false, msg)
             }
         }
-
     }
 }

@@ -109,12 +109,6 @@ fun LoginView(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        TextButton(onClick = { }) {
-            Text(text = stringResource(id = R.string.btn_forgot_password))
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {

@@ -5,26 +5,27 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.kivank.R
-import com.example.kivank.data.datasource.repository.FakeAccountRepositoryImpl
-import com.example.kivank.data.repository.FakeSavingsRepositoryImpl
+import com.example.kivank.data.repository.FirestoreAccountRepositoryImpl
+import com.example.kivank.data.repository.FirestoreSavingsRepositoryImpl
 import com.example.kivank.domain.model.SavingsBox
 import com.example.kivank.domain.repository.AccountRepository
 import com.example.kivank.domain.repository.SavingsRepository
 import com.example.kivank.presentation.SessionViewModel
+import java.util.UUID
 
 class SavingsViewModel(
-    private val savingsRepository: SavingsRepository = FakeSavingsRepositoryImpl,
-    private val accountRepository: AccountRepository = FakeAccountRepositoryImpl
+    private val savingsRepository: SavingsRepository = FirestoreSavingsRepositoryImpl(),
+    private val accountRepository: AccountRepository = FirestoreAccountRepositoryImpl()
 ) : ViewModel() {
 
     var boxes by mutableStateOf<List<SavingsBox>>(emptyList())
     var balance by mutableStateOf(0.0)
 
     fun loadData(documentNumber: String) {
-        savingsRepository.getBoxes(documentNumber) { success, list, msg ->
+        savingsRepository.getBoxes(documentNumber) { success, list, _ ->
             if (success && list != null) boxes = list
         }
-        accountRepository.getAccount(documentNumber) { success, account, msg ->
+        accountRepository.getAccount(documentNumber) { success, account, _ ->
             if (success && account != null) balance = account.balance
         }
     }
@@ -35,7 +36,7 @@ class SavingsViewModel(
             return
         }
 
-        val nuevoId = boxes.size.toString()
+        val nuevoId = UUID.randomUUID().toString()
         val newBox = SavingsBox(id = nuevoId, name = name, targetAmount = targetAmount, currentAmount = 0.0)
 
         savingsRepository.createBox(documentNumber, newBox) { success, msg ->

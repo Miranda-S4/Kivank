@@ -78,4 +78,14 @@
     <string name="money_added_to_box_success">Dinero añadido a tu caja exitosamente</string>
     <string name="create_saving_box">Crear caja de ahorro</string>
     <string name="type_savings_deposit">Ahorro en caja</string>
+    <string name="error_on_box_saving">Error al hacer la accion en su caja de ahorros</string>
+    <string name="box_not_created_error">Error al crear su caja de ahorros</string>
+    <string name="put_money_on_saving_box">Abonar a tu caja de ahorro</string>
+    <string name="no_boxes_created">Todavia no tienes cajas, crea una para empezar</string>
+    <string name="user_boxes">Mis cajas de ahorro</string>
+    <string name="cancel_action">Cancelar</string>
+    <string name="amount_to_saving_box">Cantidad a abonar</string>
+    <string name="name_saving_box">Nombre de tu caja de ahorro</string>
+    <string name="user_profile_title">Mi perfil</string>
+    <string name="saving_box_goal">Meta</string>
 </resources>

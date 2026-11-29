@@ -52,24 +52,25 @@ fun SavingsView(
         )
     }
 
-    // Diálogo para CREAR caja
     if (showCreateDialog) {
         AlertDialog(
             onDismissRequest = { showCreateDialog = false },
-            title = { Text("Nueva Caja de Ahorro") },
+            title = {Text(stringResource(id = R.string.create_saving_box))
+            },
             text = {
                 Column {
                     OutlinedTextField(
                         value = boxName,
                         onValueChange = { boxName = it },
-                        label = { Text("Nombre (Ej. Viaje)") },
+                        label = {Text(stringResource(id = R.string.name_saving_box))
+                             },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = boxTarget,
                         onValueChange = { boxTarget = it },
-                        label = { Text("Meta") },
+                        label = { Text(stringResource(id = R.string.saving_box_goal))},
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -88,21 +89,24 @@ fun SavingsView(
                             boxTarget = ""
                         }
                     }
-                }) { Text("Crear") }
+                }) { Text(stringResource(id = R.string.create_saving_box)) }
             },
-            dismissButton = { TextButton(onClick = { showCreateDialog = false }) { Text("Cancelar") } }
+            dismissButton = { TextButton(onClick = { showCreateDialog = false }) { Text(stringResource(id = R.string.cancel_action))
+            } }
         )
     }
 
     if (showDepositDialog) {
         AlertDialog(
             onDismissRequest = { showDepositDialog = false },
-            title = { Text("Abonar a la caja") },
+            title = {Text(stringResource(id = R.string.put_money_on_saving_box))
+            },
             text = {
                 OutlinedTextField(
                     value = depositAmount,
                     onValueChange = { depositAmount = it },
-                    label = { Text("Monto a abonar") },
+                    label = {Text(stringResource(id = R.string.amount_to_saving_box))
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -120,9 +124,10 @@ fun SavingsView(
                             depositAmount = ""
                         }
                     }
-                }) { Text("Abonar") }
+                }) {Text(stringResource(id = R.string.put_money_on_saving_box))
+                }
             },
-            dismissButton = { TextButton(onClick = { showDepositDialog = false }) { Text("Cancelar") } }
+            dismissButton = { TextButton(onClick = { showDepositDialog = false }) { Text(stringResource(id = R.string.cancel_action)) } }
         )
     }
 
@@ -132,13 +137,14 @@ fun SavingsView(
             .padding(24.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        Text(text = "Mis Cajas de Ahorro", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(id = R.string.user_boxes), fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Saldo disponible: $${formatMoney(viewModel.balance)}", fontSize = 14.sp)
+        Text(text = "${stringResource(id = R.string.available_balance)} $${formatMoney(viewModel.balance)}", fontSize = 14.sp)
         Spacer(modifier = Modifier.height(24.dp))
 
         if (viewModel.boxes.isEmpty()) {
-            Text("Aún no tienes cajas de ahorro. ¡Crea una!")
+            Text(stringResource(id = R.string.no_boxes_created))
+
         } else {
             for (box in viewModel.boxes) {
                 val progress = if (box.targetAmount > 0) (box.currentAmount / box.targetAmount).toFloat() else 0f
@@ -158,7 +164,7 @@ fun SavingsView(
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Abonar dinero")
+                    Text(stringResource(id = R.string.put_money_on_saving_box))
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
@@ -175,10 +181,10 @@ fun SavingsView(
         Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedButton(
-            onClick = { navController.navigate("home") }, // 👈 Navega al home directamente
+            onClick = { navController.navigate("home") },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Volver")
+            Text(stringResource(id = R.string.back_profile_btn))
         }
     }
 }

@@ -103,7 +103,7 @@ fun TransferView(
             onClick = { navController.navigate("home") },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Volver")
+            Text(stringResource(id = R.string.back_profile_btn))
         }
     }
 }

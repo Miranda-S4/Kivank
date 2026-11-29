@@ -38,7 +38,7 @@ fun ProfileView(
     ) {
         Spacer(modifier = Modifier.height(40.dp))
         Text(
-            text = "Mi Perfil",
+            text = stringResource(id =R.string.user_profile_title),
             fontSize = 30.sp,
             fontWeight = FontWeight.Bold
         )
@@ -52,7 +52,7 @@ fun ProfileView(
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     shape = RoundedCornerShape(12.dp)
                 )
-                .padding(16.dp) // Espacio interior
+                .padding(16.dp)
         ) {
 
             Text(text = stringResource(id = R.string.name_profile_account), fontSize = 12.sp, color = Color.Gray)
