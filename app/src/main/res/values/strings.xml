@@ -67,7 +67,7 @@
     <string name="account_not_found">Cuenta no encontrada</string>
     <string name="account_destination_not_found">Cuenta destino no encontrada</string>
     <string name="invalid_ammount_send">Valor a enviar inválido, envíe una cantidada mayor a cero</string>
-    <string name="not_enough_funds_transfer">No cuenta con los suficientes fondos que desea trasnferir</string>
+    <string name="not_enough_funds_transfer">No cuenta con los suficientes fondos que desea transferir</string>
     <string name="transfer_success">Transferencia exitosa</string>
     <string name="logout_title">Cerrar sesión</string>
     <string name="logout_message">¿Quieres cerrar sesión?</string>

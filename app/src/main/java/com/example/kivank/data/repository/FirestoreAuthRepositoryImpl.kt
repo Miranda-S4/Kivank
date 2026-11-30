@@ -35,7 +35,22 @@ class FirestoreAuthRepositoryImpl(
                     onResult(false, R.string.error_register_failed)
                 } else {
                     dataSource.saveUser(user.identificationNumber, user)
-                        .addOnSuccessListener { onResult(true, R.string.register_success_message) }
+                        .addOnSuccessListener {
+                            val accountData = hashMapOf<String, Any>(
+                                "documentNumber" to user.identificationNumber,
+                                "balance" to 0.0,
+                                "accountType" to "Ahorros",
+                                "transactions" to listOf<Any>()
+                            )
+                            val accountDataSource = com.example.kivank.data.datasource.FirestoreAccountDataSource()
+                            accountDataSource.saveAccount(user.identificationNumber, accountData)
+                                .addOnSuccessListener {
+                                    onResult(true, R.string.register_success_message)
+                                }
+                                .addOnFailureListener {
+                                    onResult(false, R.string.error_register_failed)
+                                }
+                        }
                         .addOnFailureListener { onResult(false, R.string.error_register_failed) }
                 }
             }
