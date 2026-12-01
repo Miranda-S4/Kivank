@@ -17,7 +17,7 @@ class FirestoreAuthRepositoryImpl(
                     if (dbPassword == password) {
                         onResult(true, 0)
                     } else {
-                        onResult(false, R.string.error_login_failed)
+                        onResult(false, R.string.wrong_password)
                     }
                 } else {
                     onResult(false, R.string.error_login_failed)

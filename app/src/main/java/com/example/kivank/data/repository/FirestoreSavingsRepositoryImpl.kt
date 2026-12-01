@@ -4,7 +4,7 @@ import com.example.kivank.R
 import com.example.kivank.data.datasource.FirestoreSavingsDataSource
 import com.example.kivank.domain.model.SavingsBox
 import com.example.kivank.domain.repository.SavingsRepository
-
+import com.google.firebase.firestore.FirebaseFirestore
 class FirestoreSavingsRepositoryImpl(
     private val dataSource: FirestoreSavingsDataSource = FirestoreSavingsDataSource()
 ) : SavingsRepository {
@@ -29,7 +29,7 @@ class FirestoreSavingsRepositoryImpl(
     }
 
     override fun createBox(documentNumber: String, box: SavingsBox, onResult: (Boolean, Int) -> Unit) {
-        val newBoxId = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("savings_boxes").document().id
+        val newBoxId = FirebaseFirestore.getInstance().collection("savings_boxes").document().id
         val boxData = mapOf(
             "documentNumber" to documentNumber,
             "name" to box.name,
