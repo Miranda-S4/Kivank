@@ -20,4 +20,6 @@ class FirestoreAccountDataSource(
 
     fun saveTransaction(documentNumber: String, transData: Map<String, Any>) =
         accountsCollection.document(documentNumber).collection("transactions").add(transData)
+    fun updateBalance(documentNumber: String, newBalance: Double) =
+        accountsCollection.document(documentNumber).update("balance", newBalance)
 }

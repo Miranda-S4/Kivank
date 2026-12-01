@@ -32,7 +32,7 @@ class FirestoreAuthRepositoryImpl(
         dataSource.getUser(user.identificationNumber)
             .addOnSuccessListener { doc ->
                 if (doc.exists()) {
-                    onResult(false, R.string.error_register_failed)
+                    onResult(false, R.string.account_exists_already)
                 } else {
                     dataSource.saveUser(user.identificationNumber, user)
                         .addOnSuccessListener {

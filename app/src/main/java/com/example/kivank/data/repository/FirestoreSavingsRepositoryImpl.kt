@@ -25,7 +25,7 @@ class FirestoreSavingsRepositoryImpl(
                 }
                 onResult(true, list, 0)
             }
-            .addOnFailureListener { onResult(false, null, R.string.error_login_failed) }
+            .addOnFailureListener { onResult(false, null, R.string.boxes_error) }
     }
 
     override fun createBox(documentNumber: String, box: SavingsBox, onResult: (Boolean, Int) -> Unit) {
@@ -48,7 +48,7 @@ class FirestoreSavingsRepositoryImpl(
                     val current = doc.getDouble("currentAmount") ?: 0.0
                     dataSource.updateBoxAmount(boxId, current + amount)
                         .addOnSuccessListener { onResult(true, R.string.money_added_to_box_success) }
-                        .addOnFailureListener { onResult(false, R.string.error_login_failed) }
+                        .addOnFailureListener { onResult(false, R.string.error_put_money_boxes) }
                 } else {
                     onResult(false, R.string.error_login_failed)
                 }

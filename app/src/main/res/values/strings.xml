@@ -91,4 +91,6 @@
     <string name="hide_balance">OCultar saldo</string>
     <string name="show_balance">Mostrar saldo</string>
     <string name="profile">Perfil</string>
+    <string name="boxes_error">Error al traer cajas de ahorro</string>
+    <string name="error_put_money_boxes">Error al ingresar dinero en tu caja</string>
 </resources>

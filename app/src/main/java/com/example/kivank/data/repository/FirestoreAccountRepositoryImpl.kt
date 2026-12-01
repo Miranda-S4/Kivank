@@ -53,7 +53,7 @@ class FirestoreAccountRepositoryImpl(
     }
 
     override fun updateBalance(documentNumber: String, newBalance: Double, typeRes: Int, amount: Double, onResult: (Boolean, Int) -> Unit) {
-        dataSource.saveAccount(documentNumber, mapOf("balance" to newBalance, "accountType" to "Ahorros"))
+        dataSource.updateBalance(documentNumber, newBalance)
             .addOnSuccessListener {
                 val transData = mapOf(
                     "typeRes" to typeRes,
