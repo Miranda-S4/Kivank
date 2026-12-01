@@ -89,8 +89,15 @@ fun HomeView(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            OutlinedButton(
+                onClick = { showLogoutDialog = true }
+            ) {
+                Text(text = stringResource(id = R.string.log_Out))
+            }
+
             ProfileButton(
                 onClick = {
                     navController.navigate("profile") {
@@ -249,15 +256,6 @@ fun HomeView(
                 }
                 HorizontalDivider()
             }
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        OutlinedButton(
-            onClick = { showLogoutDialog = true },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = stringResource(id = R.string.log_Out))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
