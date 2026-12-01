@@ -1,23 +1,40 @@
 package com.example.kivank.presentation.transfer
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.kivank.R
 import com.example.kivank.presentation.SessionViewModel
-import com.example.kivank.presentation.components.ActionButton
 import com.example.kivank.presentation.components.ShowMessageAlertDialog
+import com.example.kivank.ui.theme.AmountText
+import com.example.kivank.ui.theme.ThemeIcons
+import com.example.kivank.ui.theme.AppBackground
+import com.example.kivank.ui.theme.GlassCard
+import com.example.kivank.ui.theme.GlassTextField
+import com.example.kivank.ui.theme.GhostButton
+import com.example.kivank.ui.theme.PrimaryButton
 
 @Composable
 fun TransferView(
@@ -39,71 +56,86 @@ fun TransferView(
         )
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-            .verticalScroll(rememberScrollState())
-    ) {
-        Text(
-            text = stringResource(id = R.string.transfer_title),
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold
-        )
+    AppBackground {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp)
+                .padding(top = 28.dp, bottom = 32.dp)
+        ) {
+            Text(
+                text = stringResource(id = R.string.transfer_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
 
+            Spacer(modifier = Modifier.height(18.dp))
 
-        Spacer(modifier = Modifier.height(24.dp))
+            GlassCard(shape = MaterialTheme.shapes.extraLarge) {
+                Text(
+                    text = stringResource(id = R.string.amount_home),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                AmountText(
+                    amount = if (amountText.isNotBlank()) "$${amountText}" else "$ —",
+                    style = MaterialTheme.typography.displayMedium
+                )
+            }
 
-        OutlinedTextField(
-            value = toDocument,
-            onValueChange = { toDocument = it },
-            label = { Text(stringResource(id = R.string.label_destination_account)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
+            Spacer(modifier = Modifier.height(18.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
+            GlassTextField(
+                value = toDocument,
+                onValueChange = { toDocument = it },
+                label = stringResource(id = R.string.label_destination_account),
+                leadingIcon = ThemeIcons.Person,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth()
+            )
 
-        OutlinedTextField(
-            value = amountText,
-            onValueChange = { amountText = it },
-            label = { Text(stringResource(id = R.string.amount_home)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
+            Spacer(modifier = Modifier.height(14.dp))
 
-        Spacer(modifier = Modifier.height(24.dp))
+            GlassTextField(
+                value = amountText,
+                onValueChange = { amountText = it },
+                label = stringResource(id = R.string.amount_home),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth()
+            )
 
-        ActionButton(
-            textRes = R.string.btn_transfer,
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                val amount = amountText.toDoubleOrNull() ?: 0.0
-                viewModel.transfer(
-                    sessionViewModel.identificationNumber,
-                    toDocument,
-                    amount
-                ) { success, msg ->
-                    titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
-                    messageDialog = msg
-                    showMessageAlert = true
-                    if (success) {
-                        toDocument = ""
-                        amountText = ""
+            Spacer(modifier = Modifier.height(24.dp))
+
+            PrimaryButton(
+                text = stringResource(id = R.string.btn_transfer),
+                onClick = {
+                    val amount = amountText.toDoubleOrNull() ?: 0.0
+                    viewModel.transfer(
+                        sessionViewModel.identificationNumber,
+                        toDocument,
+                        amount
+                    ) { success, msg ->
+                        titleDialog = if (success) R.string.dialog_success_title else R.string.dialog_error_title
+                        messageDialog = msg
+                        showMessageAlert = true
+                        if (success) {
+                            toDocument = ""
+                            amountText = ""
+                        }
                     }
                 }
-            }
-        )
+            )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-        OutlinedButton(
-            onClick = { navController.navigate("home") },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(id = R.string.back_profile_btn))
+            GhostButton(
+                text = stringResource(id = R.string.back_profile_btn),
+                onClick = { navController.navigate("home") }
+            )
         }
     }
 }
